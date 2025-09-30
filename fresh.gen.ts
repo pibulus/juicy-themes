@@ -6,11 +6,13 @@ import * as $_404 from "./routes/_404.tsx";
 import * as $_app from "./routes/_app.tsx";
 import * as $api_enhanced_figlet from "./routes/api/enhanced-figlet.ts";
 import * as $api_joke from "./routes/api/joke.ts";
+import * as $demo from "./routes/demo.tsx";
 import * as $greet_name_ from "./routes/greet/[name].tsx";
 import * as $index from "./routes/index.tsx";
 import * as $Dropzone from "./islands/Dropzone.tsx";
 import * as $TabsIsland from "./islands/TabsIsland.tsx";
 import * as $TextToAscii from "./islands/TextToAscii.tsx";
+import * as $ThemeDemo from "./islands/ThemeDemo.tsx";
 import * as $ThemeIsland from "./islands/ThemeIsland.tsx";
 import type { Manifest } from "$fresh/server.ts";
 
@@ -20,6 +22,7 @@ const manifest = {
     "./routes/_app.tsx": $_app,
     "./routes/api/enhanced-figlet.ts": $api_enhanced_figlet,
     "./routes/api/joke.ts": $api_joke,
+    "./routes/demo.tsx": $demo,
     "./routes/greet/[name].tsx": $greet_name_,
     "./routes/index.tsx": $index,
   },
@@ -27,6 +30,7 @@ const manifest = {
     "./islands/Dropzone.tsx": $Dropzone,
     "./islands/TabsIsland.tsx": $TabsIsland,
     "./islands/TextToAscii.tsx": $TextToAscii,
+    "./islands/ThemeDemo.tsx": $ThemeDemo,
     "./islands/ThemeIsland.tsx": $ThemeIsland,
   },
   baseUrl: import.meta.url,
