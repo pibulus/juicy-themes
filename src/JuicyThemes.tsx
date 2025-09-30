@@ -1,6 +1,6 @@
-import { useEffect, useState, useRef } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { createThemeSystem, type Theme } from "../theme-system/mod.ts";
-import { juicyConfig, generateJuicyRandomTheme, themes } from "./themes.ts";
+import { generateJuicyRandomTheme, themes } from "./themes.ts";
 
 export interface JuicyThemesProps {
   /** Custom themes to use instead of defaults */
@@ -82,10 +82,10 @@ export default function JuicyThemes({
 
       // Smart scanline inversion based on theme darkness
       const isDark = currentTheme.base.includes("#0") ||
-                     currentTheme.base.includes("#1") ||
-                     currentTheme.base.includes("#2") ||
-                     currentTheme.name.toLowerCase().includes("dark") ||
-                     currentTheme.name.toLowerCase().includes("terminal");
+        currentTheme.base.includes("#1") ||
+        currentTheme.base.includes("#2") ||
+        currentTheme.name.toLowerCase().includes("dark") ||
+        currentTheme.name.toLowerCase().includes("terminal");
 
       const scanColor = isDark ? "255, 255, 255" : "0, 0, 0";
       (scanLayer as HTMLElement).style.background = `repeating-linear-gradient(
@@ -104,7 +104,10 @@ export default function JuicyThemes({
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setShowPicker(false);
       }
     };
@@ -125,7 +128,7 @@ export default function JuicyThemes({
   const generateRandomTheme = () => {
     // Determine if current theme is light or dark
     const isLight = !currentTheme.name.toLowerCase().includes("dark") &&
-                    !currentTheme.name.toLowerCase().includes("terminal");
+      !currentTheme.name.toLowerCase().includes("terminal");
 
     const randomTheme = generateJuicyRandomTheme(isLight);
     themeSystem.applyTheme(randomTheme);
@@ -136,13 +139,14 @@ export default function JuicyThemes({
     <div class="juicy-themes-widget relative" ref={dropdownRef}>
       {/* Theme Toggle Button */}
       <button
+        type="button"
         onClick={() => setShowPicker(!showPicker)}
         class="juicy-themes-button px-4 py-2 rounded-lg font-mono text-xs font-bold transition-all hover:scale-105 active:scale-95"
         style="background-color: var(--color-accent); color: var(--color-base); border: 2px solid var(--color-border)"
         title="Change theme"
       >
         <span class="mr-2">🎨</span>
-        {buttonText || currentTheme.name.split(' ')[0]}
+        {buttonText || currentTheme.name.split(" ")[0]}
         <span class="ml-2 opacity-60">↓</span>
       </button>
 
@@ -159,6 +163,7 @@ export default function JuicyThemes({
             <div class="space-y-3">
               {themeList.map((theme) => (
                 <button
+                  type="button"
                   key={theme.name}
                   onClick={() => handleThemeChange(theme)}
                   class="w-full text-center px-4 py-3 rounded-lg text-sm font-mono hover:scale-[1.02] transition-all"
@@ -166,12 +171,16 @@ export default function JuicyThemes({
                     background-color: ${theme.secondary};
                     color: ${theme.text};
                     border: 3px solid ${theme.border};
-                    ${currentTheme.name === theme.name ? `box-shadow: 0 0 0 2px ${theme.accent} inset` : ""}
+                    ${
+                    currentTheme.name === theme.name
+                      ? `box-shadow: 0 0 0 2px ${theme.accent} inset`
+                      : ""
+                  }
                   `}
                 >
                   <div class="flex items-center justify-center relative">
                     <span class="font-black tracking-wider uppercase">
-                      {theme.name.split(' ')[0]}
+                      {theme.name.split(" ")[0]}
                     </span>
                     {currentTheme.name === theme.name && (
                       <span class="absolute right-0 text-lg">✓</span>
@@ -184,8 +193,13 @@ export default function JuicyThemes({
             {/* Random Button */}
             {showRandom && (
               <>
-                <div class="my-3 border-t-2 opacity-20" style="border-color: var(--color-border)"></div>
+                <div
+                  class="my-3 border-t-2 opacity-20"
+                  style="border-color: var(--color-border)"
+                >
+                </div>
                 <button
+                  type="button"
                   onClick={generateRandomTheme}
                   class="w-full px-3 py-1.5 rounded-lg text-xs font-mono hover:scale-[1.02] transition-all"
                   style="background: linear-gradient(90deg, #FFE8CC 0%, #FFD3B6 50%, #FFBFA0 100%); color: #2C2825; border: 2px solid #2C2825;"
@@ -201,13 +215,22 @@ export default function JuicyThemes({
             {/* Vintage Controls */}
             {showVintageControls && (
               <>
-                <div class="my-3 border-t-2 opacity-20" style="border-color: var(--color-border)"></div>
+                <div
+                  class="my-3 border-t-2 opacity-20"
+                  style="border-color: var(--color-border)"
+                >
+                </div>
                 <div class="space-y-3">
                   {/* Grain Slider */}
                   <div>
-                    <label class="flex items-center justify-between text-xs font-mono mb-1" style="color: var(--color-text)">
+                    <label
+                      class="flex items-center justify-between text-xs font-mono mb-1"
+                      style="color: var(--color-text)"
+                    >
                       <span class="uppercase font-bold">Grain</span>
-                      <span class="opacity-60">{Math.round(grainLevel * 100)}%</span>
+                      <span class="opacity-60">
+                        {Math.round(grainLevel * 100)}%
+                      </span>
                     </label>
                     <input
                       type="range"
@@ -215,7 +238,10 @@ export default function JuicyThemes({
                       max="0.5"
                       step="0.01"
                       value={grainLevel}
-                      onInput={(e) => setGrainLevel(parseFloat((e.target as HTMLInputElement).value))}
+                      onInput={(e) =>
+                        setGrainLevel(
+                          parseFloat((e.target as HTMLInputElement).value),
+                        )}
                       class="juicy-slider w-full h-2 rounded-full outline-none cursor-pointer"
                       style={`
                         background: linear-gradient(to right,
@@ -230,9 +256,14 @@ export default function JuicyThemes({
 
                   {/* Scan Slider */}
                   <div>
-                    <label class="flex items-center justify-between text-xs font-mono mb-1" style="color: var(--color-text)">
+                    <label
+                      class="flex items-center justify-between text-xs font-mono mb-1"
+                      style="color: var(--color-text)"
+                    >
                       <span class="uppercase font-bold">Scan</span>
-                      <span class="opacity-60">{Math.round(scanLevel * 100)}%</span>
+                      <span class="opacity-60">
+                        {Math.round(scanLevel * 100)}%
+                      </span>
                     </label>
                     <input
                       type="range"
@@ -240,7 +271,10 @@ export default function JuicyThemes({
                       max="0.2"
                       step="0.01"
                       value={scanLevel}
-                      onInput={(e) => setScanLevel(parseFloat((e.target as HTMLInputElement).value))}
+                      onInput={(e) =>
+                        setScanLevel(
+                          parseFloat((e.target as HTMLInputElement).value),
+                        )}
                       class="juicy-slider w-full h-2 rounded-full outline-none cursor-pointer"
                       style={`
                         background: linear-gradient(to right,

@@ -27,7 +27,10 @@ export { createThemeSystem, RandomThemeGenerator } from "./theme-system/mod.ts";
 export type { Theme, ThemeSystemConfig } from "./theme-system/mod.ts";
 
 // Default themes
-export { themes as defaultThemes, generateJuicyRandomTheme } from "./src/themes.ts";
+export {
+  generateJuicyRandomTheme,
+  themes as defaultThemes,
+} from "./src/themes.ts";
 
 // Configuration helper
 export { createJuicyConfig } from "./src/config.ts";

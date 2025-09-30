@@ -29,7 +29,8 @@ export default function ExampleApp() {
           pointerEvents: "none",
           zIndex: 9999,
           opacity: 0.08,
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='9' numOctaves='4' seed='5'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E")`,
+          backgroundImage:
+            `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='9' numOctaves='4' seed='5'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E")`,
           backgroundRepeat: "repeat",
           mixBlendMode: "overlay",
         }}
@@ -77,8 +78,8 @@ export default function ExampleApp() {
               Welcome!
             </h2>
             <p style="color: var(--color-text)">
-              Your app now has beautiful themes with vintage controls.
-              Try switching between themes or adjusting the grain and scan sliders!
+              Your app now has beautiful themes with vintage controls. Try
+              switching between themes or adjusting the grain and scan sliders!
             </p>
           </div>
         </main>

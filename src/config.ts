@@ -1,4 +1,4 @@
-import type { Theme, ThemeSystemConfig } from "../theme-system/mod.ts";
+import type { ThemeSystemConfig } from "../theme-system/mod.ts";
 
 /**
  * Helper to create custom Juicy Themes configuration
@@ -28,10 +28,13 @@ import type { Theme, ThemeSystemConfig } from "../theme-system/mod.ts";
  * });
  * ```
  */
-export function createJuicyConfig(options: Partial<ThemeSystemConfig>): ThemeSystemConfig {
+export function createJuicyConfig(
+  options: Partial<ThemeSystemConfig>,
+): ThemeSystemConfig {
   return {
     themes: options.themes || [],
-    defaultTheme: options.defaultTheme || options.themes?.[0]?.name || "DEFAULT",
+    defaultTheme: options.defaultTheme || options.themes?.[0]?.name ||
+      "DEFAULT",
     storageKey: options.storageKey || "juicy-theme",
     randomEnabled: options.randomEnabled ?? true,
     cssPrefix: options.cssPrefix || "--color",

@@ -1,41 +1,33 @@
 {
-  "lock": false,
-  "nodeModulesDir": "auto",
+  "name": "@pibulus/juicy-themes",
+  "version": "1.0.0",
+  "exports": "./mod.ts",
+  "description": "Drop-in theme widget for Deno/Fresh apps with vintage controls",
+  "keywords": ["theme", "theming", "ui", "widget", "fresh", "deno", "preact"],
+  "license": "MIT",
+  "author": "pibulus",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pibulus/juicy-themes.git"
+  },
   "tasks": {
-    "check": "deno fmt --check && deno lint && deno check **/*.ts && deno check **/*.tsx",
-    "cli": "echo \"import '\\$fresh/src/dev/cli.ts'\" | deno run --unstable -A -",
-    "manifest": "deno task cli manifest $(pwd)",
-    "start": "deno run -A --watch=static/,routes/ dev.ts",
-    "build": "deno run -A dev.ts build",
-    "preview": "deno run -A main.ts",
-    "update": "deno run -A -r https://fresh.deno.dev/update ."
+    "check": "deno fmt --check && deno lint && deno check mod.ts",
+    "test": "deno test -A",
+    "demo": "cd demo && deno task start"
+  },
+  "fmt": {
+    "include": ["src/", "theme-system/", "mod.ts", "example.tsx"],
+    "exclude": ["node_modules/", "demo/"]
   },
   "lint": {
+    "include": ["src/", "theme-system/", "mod.ts"],
     "rules": {
-      "tags": [
-        "fresh",
-        "recommended"
-      ]
+      "tags": ["recommended"]
     }
   },
-  "exclude": [
-    "**/_fresh/*",
-    "node_modules/"
-  ],
   "imports": {
-    "$fresh/": "https://deno.land/x/fresh@1.7.3/",
-    "@fresh/plugin-tailwind": "jsr:@fresh/plugin-tailwind@^1.0.0",
-    "lolcatjs": "npm:lolcatjs@^2.4.3",
     "preact": "https://esm.sh/preact@10.22.0",
-    "preact/": "https://esm.sh/preact@10.22.0/",
-    "@preact/signals": "https://esm.sh/*@preact/signals@1.2.2",
-    "@preact/signals-core": "https://esm.sh/*@preact/signals-core@1.5.1",
-    "$std/": "https://deno.land/std@0.216.0/",
-    "tailwindcss": "npm:tailwindcss@^3.4.0",
-    "figlet": "npm:figlet@^1.7.0",
-    "ascii-art": "npm:ascii-art@^2.8.5",
-    "ascii-art-font": "npm:ascii-art-font@^1.0.2",
-    "ascii-art-table": "npm:ascii-art-table@^1.0.1"
+    "preact/": "https://esm.sh/preact@10.22.0/"
   },
   "compilerOptions": {
     "jsx": "react-jsx",

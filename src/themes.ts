@@ -42,13 +42,24 @@ export const terminalDusk: Theme = {
 // Random theme generator
 export function generateJuicyRandomTheme(preferLight: boolean = true): Theme {
   const isLight = preferLight;
-  const randomTheme = RandomThemeGenerator.generateHarmonicTheme(isLight ? "light" : "dark");
+  const randomTheme = RandomThemeGenerator.generateHarmonicTheme(
+    isLight ? "light" : "dark",
+  );
 
   // Fun vibes for random themes
   const vibes = [
-    "electric dreams", "soft rebellion", "neon garden", "vapor wave",
-    "sunset overdrive", "digital rain", "candy shop", "retro future",
-    "cosmic dust", "pixel party", "chrome dreams", "pastel punk"
+    "electric dreams",
+    "soft rebellion",
+    "neon garden",
+    "vapor wave",
+    "sunset overdrive",
+    "digital rain",
+    "candy shop",
+    "retro future",
+    "cosmic dust",
+    "pixel party",
+    "chrome dreams",
+    "pastel punk",
   ];
 
   randomTheme.name = "RANDOM";
