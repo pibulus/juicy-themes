@@ -26,6 +26,10 @@ export { default as JuicyThemes } from "./src/JuicyThemes.tsx";
 export { createThemeSystem, RandomThemeGenerator } from "./theme-system/mod.ts";
 export type { Theme, ThemeSystemConfig } from "./theme-system/mod.ts";
 
+// Poline-powered palette generation
+export { generatePolinePalette } from "./theme-system/poline.ts";
+export type { PolinePaletteOptions } from "./theme-system/poline.ts";
+
 // Default themes
 export {
   generateJuicyRandomTheme,

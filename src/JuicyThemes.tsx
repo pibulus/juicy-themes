@@ -127,8 +127,22 @@ export default function JuicyThemes({
 
   const generateRandomTheme = () => {
     // Determine if current theme is light or dark
-    const isLight = !currentTheme.name.toLowerCase().includes("dark") &&
-      !currentTheme.name.toLowerCase().includes("terminal");
+    let isLight = true;
+
+    if (currentTheme.name === "VINTAGE CREAM") {
+      isLight = true;
+    } else if (currentTheme.name === "TERMINAL DUSK") {
+      isLight = false;
+    } else if (currentTheme.name === "RANDOM") {
+      // For random themes, check if the base color is light or dark
+      const baseColor = currentTheme.base.includes("gradient")
+        ? currentTheme.base.match(/#[0-9A-Fa-f]{6}/)?.[0] || currentTheme.base
+        : currentTheme.base;
+
+      // Check the hex value - if it starts with 0, 1, 2, 3, 4, 5 it's dark
+      const firstChar = baseColor[1]?.toUpperCase();
+      isLight = !['0', '1', '2', '3', '4', '5'].includes(firstChar);
+    }
 
     const randomTheme = generateJuicyRandomTheme(isLight);
     themeSystem.applyTheme(randomTheme);
@@ -141,8 +155,8 @@ export default function JuicyThemes({
       <button
         type="button"
         onClick={() => setShowPicker(!showPicker)}
-        class="juicy-themes-button px-4 py-2 rounded-lg font-mono text-xs font-bold transition-all hover:scale-105 active:scale-95"
-        style="background-color: var(--color-accent); color: var(--color-base); border: 2px solid var(--color-border)"
+        class="juicy-themes-button group relative px-4 py-2 rounded-lg font-mono text-xs font-bold transition-all hover:scale-105 active:scale-95"
+        style="background-color: var(--color-accent); color: var(--color-base); border: 2px solid var(--color-border); box-shadow: 4px 4px 0 var(--color-border)"
         title="Change theme"
       >
         <span class="mr-2">🎨</span>
@@ -156,7 +170,7 @@ export default function JuicyThemes({
           class={`juicy-themes-dropdown absolute top-full mt-2 w-56 rounded-xl overflow-hidden z-50 ${
             position === "left" ? "left-0" : "right-0"
           }`}
-          style="background-color: var(--color-base); border: 3px solid var(--color-border); box-shadow: 4px 4px 0 var(--color-border)"
+          style="background-color: var(--color-base); border: 3px solid var(--color-border); box-shadow: 6px 6px 0 rgba(0,0,0,0.2)"
         >
           <div class="p-4 font-mono">
             {/* Theme Options */}

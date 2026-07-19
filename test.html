@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juicy Themes Test</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <div class="min-h-screen bg-gray-100">
+    <nav class="flex justify-between items-center p-6 border-b-4 border-gray-800">
+      <h1 class="text-2xl font-bold">Test Page</h1>
+      <div id="theme-widget"></div>
+    </nav>
+
+    <main class="container mx-auto p-8">
+      <div class="bg-white p-6 rounded-lg shadow-lg">
+        <h2 class="text-xl font-bold mb-4">Widget Loading Test</h2>
+        <p>If you can see this but not the theme widget, check the console for errors.</p>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    // Simple test - log if modules are loading
+    console.log("Script loading...");
+
+    try {
+      const { h, render } = await import("https://esm.sh/preact@10.22.0");
+      console.log("Preact loaded");
+
+      const module = await import("./mod.ts");
+      console.log("Module loaded", module);
+
+      const { JuicyThemes } = module;
+
+      if (JuicyThemes) {
+        console.log("JuicyThemes found, rendering...");
+        const widget = h(JuicyThemes, {});
+        render(widget, document.getElementById("theme-widget"));
+        console.log("Widget rendered!");
+      } else {
+        console.error("JuicyThemes not found in module");
+      }
+    } catch (err) {
+      console.error("Error loading widget:", err);
+    }
+  </script>
+</body>
+</html>

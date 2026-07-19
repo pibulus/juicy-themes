@@ -306,105 +306,154 @@ export class RandomThemeGenerator {
       text: "#00E5FF",
       border: "#FF1744",
     },
+    // Neon Gradient Stack (purple → pink → yellow inspired by image refs)
+    {
+      base: "#0A0515",
+      secondary: "#15081F",
+      accent: "#8B5CF6", // Electric purple
+      text: "#FCD34D", // Neon yellow
+      border: "#EC4899", // Hot pink
+    },
+    // Cyberpunk Spectrum (cyan → purple → pink)
+    {
+      base: "#050A0F",
+      secondary: "#0A1520",
+      accent: "#00FFFF", // Cyan
+      text: "#FF10F0", // Hot magenta
+      border: "#9D4EDD", // Purple
+    },
+    // Risograph Pink+Cyan (limited 2-ink print aesthetic)
+    {
+      base: "#0F0F12",
+      secondary: "#1A1A20",
+      accent: "#FF48B0", // Fluorescent pink
+      text: "#00B4D8", // Process cyan
+      border: "#FF48B0",
+    },
   ];
 
-  // Curated tasteful palettes for light themes - fresh, modern, no dusty library vibes
+  // Curated tasteful palettes for light themes - 3-COLOR FRICTION like dark themes!
+  // Base/secondary = background family, accent/text/border = contrasting color clash
   private static readonly TASTEFUL_LIGHT_PALETTES = [
-    // Gradient Dream (like QRBuddy - pink to purple)
+    // Hot Pink Dream (pink text/borders on cream background)
     {
       base: "#FFF9FC",
-      secondary: "#FFE8F5",
-      accent: "#FF69B4",
-      text: "#2D2D3A",
-      border: "#4A4568",
+      secondary: "#FFD6E8",
+      accent: "#FF1493", // Deep hot pink
+      text: "#8B0A50", // Dark magenta (pink family)
+      border: "#C71585", // Medium violet red (pink family)
     },
-    // Turquoise Pop (fresh, modern)
+    // Turquoise Pop (cyan text/borders on white)
     {
       base: "#F8FFFF",
-      secondary: "#E0F7FA",
-      accent: "#4ECDC4",
-      text: "#1A2332",
-      border: "#2C3E50",
+      secondary: "#B2EBF2",
+      accent: "#00BCD4", // Stronger cyan
+      text: "#006978", // Dark cyan
+      border: "#00838F", // Darker cyan
     },
-    // Peach Gradient (warm but fresh)
+    // Coral Punch (orange text/borders on peach background)
     {
       base: "#FFF5F0",
-      secondary: "#FFE5CC",
-      accent: "#FF6B6B",
-      text: "#2A2A3E",
-      border: "#3F3F5C",
+      secondary: "#FFCCBC",
+      accent: "#FF5722", // Bold coral-orange
+      text: "#BF360C", // Dark orange
+      border: "#E64A19", // Medium orange
     },
-    // Lavender Haze (soft purple without brown)
+    // Electric Purple (purple text/borders on lavender)
     {
       base: "#FAF7FF",
-      secondary: "#EDE7F6",
-      accent: "#B794F4",
-      text: "#2D2838",
-      border: "#4A4568",
+      secondary: "#E1BEE7",
+      accent: "#9C27B0", // Rich purple
+      text: "#4A148C", // Deep purple
+      border: "#6A1B9A", // Dark purple
     },
-    // Sky Blue (clean, airy)
+    // Ocean Blue (blue text/borders on sky background)
     {
       base: "#F5FCFF",
-      secondary: "#E3F2FD",
-      accent: "#64B5F6",
-      text: "#1A237E",
-      border: "#3949AB",
+      secondary: "#BBDEFB",
+      accent: "#2196F3", // Bold blue
+      text: "#0D47A1", // Dark blue
+      border: "#1565C0", // Medium blue
     },
-    // Mint Fresh (cool, modern)
+    // Neon Mint (green text/borders on mint background)
     {
       base: "#F5FFF9",
-      secondary: "#E8F5E9",
-      accent: "#66BB6A",
-      text: "#1B2D1B",
-      border: "#2E4A2E",
+      secondary: "#C8E6C9",
+      accent: "#4CAF50", // Vibrant green
+      text: "#1B5E20", // Dark green
+      border: "#2E7D32", // Medium green
     },
-    // Coral Reef (vibrant but sophisticated)
+    // Sunset Orange (orange text/borders on cream)
     {
       base: "#FFF8F5",
-      secondary: "#FFE8E1",
-      accent: "#FF7043",
-      text: "#2C2C3A",
-      border: "#424250",
+      secondary: "#FFCCBC",
+      accent: "#FF6D00", // Bold orange
+      text: "#BF360C", // Dark orange
+      border: "#E64A19", // Medium orange
     },
-    // Electric Blue (modern tech)
+    // Cyber Blue (indigo text/borders on light blue)
     {
       base: "#F8FAFF",
-      secondary: "#E8F0FF",
-      accent: "#536DFE",
-      text: "#1A1F36",
-      border: "#2C3654",
+      secondary: "#C5CAE9",
+      accent: "#3F51B5", // Strong indigo
+      text: "#1A237E", // Deep indigo
+      border: "#283593", // Dark indigo
     },
-    // Pink Lemonade (fun, fresh)
+    // Magenta Burst (pink text/borders on blush)
     {
       base: "#FFF9FA",
-      secondary: "#FFE4E8",
-      accent: "#EC407A",
-      text: "#2A2A3A",
-      border: "#3F3F4F",
+      secondary: "#F8BBD0",
+      accent: "#E91E63", // Bold magenta
+      text: "#880E4F", // Dark pink
+      border: "#AD1457", // Medium pink
     },
-    // Cyan Wave (oceanic, clean)
+    // Teal Wave (teal text/borders on aqua)
     {
       base: "#F0FFFF",
-      secondary: "#E0F7FA",
-      accent: "#00BCD4",
-      text: "#0D2838",
-      border: "#1A3A52",
+      secondary: "#B2DFDB",
+      accent: "#009688", // Rich teal
+      text: "#004D40", // Dark teal
+      border: "#00695C", // Medium teal
     },
-    // Sunset Gradient (warm without brown)
+    // Amber Glow (orange text/borders on cream)
     {
       base: "#FFF9F5",
-      secondary: "#FFE5B4",
-      accent: "#FFA726",
-      text: "#2D2D3D",
-      border: "#424252",
+      secondary: "#FFE0B2",
+      accent: "#FF6F00", // Bold amber
+      text: "#E65100", // Dark orange
+      border: "#EF6C00", // Medium orange
     },
-    // Violet Dream (rich purple, no dust)
+    // Deep Purple (purple text/borders on lavender)
     {
       base: "#FAF5FF",
-      secondary: "#F3E5F5",
-      accent: "#AB47BC",
-      text: "#2A2235",
-      border: "#3F3454",
+      secondary: "#E1BEE7",
+      accent: "#7B1FA2", // Deep purple
+      text: "#4A148C", // Very dark purple
+      border: "#6A1B9A", // Dark purple
+    },
+    // Risograph Pink+Yellow (pink text/borders on yellow - 2-ink clash!)
+    {
+      base: "#FFFEF7",
+      secondary: "#FFF59D", // Bright yellow
+      accent: "#FF1493", // Hot pink
+      text: "#C2185B", // Dark pink
+      border: "#D81B60", // Medium pink
+    },
+    // Lime Punch (green text/borders on light green)
+    {
+      base: "#F9FFF5",
+      secondary: "#DCEDC8",
+      accent: "#8BC34A", // Lime green
+      text: "#33691E", // Dark green
+      border: "#558B2F", // Medium green
+    },
+    // Cherry Red (red text/borders on blush)
+    {
+      base: "#FFF5F7",
+      secondary: "#FFCDD2",
+      accent: "#F44336", // Bold red
+      text: "#B71C1C", // Dark red
+      border: "#C62828", // Medium red
     },
   ];
 
@@ -487,8 +536,9 @@ export class RandomThemeGenerator {
     }
 
     if (isLight) {
-      // TASTEFUL LIGHT THEMES - warm, off-white bases with muted tones
-      // Avoid harsh saturation, prefer creamy/warm backgrounds
+      // JUICY LIGHT THEMES - 3-color gradient friction like dark themes!
+      // Base/secondary = one hue, accent/border/text = contrasting hue
+      // This creates that cyberpunk split-complementary CLASH
 
       // Random choice between warm and cool tinted backgrounds
       const warmBase = Math.random() > 0.5;
@@ -497,16 +547,16 @@ export class RandomThemeGenerator {
         : Math.floor(Math.random() * 60 + 200); // 200-260 (cool blues/purples)
 
       return {
-        // Background: Always off-white with subtle tint (never pure white)
-        base: this.hslToHex(baseColorHue, 15, 97), // Creamy/tinted off-white
-        // Secondary: Slightly more saturated version of base
-        secondary: this.hslToHex(baseColorHue, 20, 93), // Soft pastel
-        // Accent: Muted, sophisticated color (not neon!)
-        accent: this.hslToHex(accentHue, 45, 45), // Muted, readable accent
-        // Text: Always dark charcoal/brown for readability
-        text: this.hslToHex(baseColorHue, 10, 18), // Dark with slight tint
-        // Border: Dark but softer than pure black
-        border: this.hslToHex(baseColorHue, 8, 25), // Soft dark borders
+        // Background: Crisp off-white with tint (base hue family)
+        base: this.hslToHex(baseColorHue, 20, 98),
+        // Secondary: BOLD pastel (base hue family)
+        secondary: this.hslToHex(baseColorHue, 60, 85),
+        // Accent: PUNCHY contrasting hue (creates the clash!)
+        accent: this.hslToHex(accentHue, 80, 45),
+        // Text: Use accent hue for that color pop! (like dark themes)
+        text: this.hslToHex(accentHue, 50, 15), // Dark version of accent
+        // Border: Match accent hue for cohesion (like dark themes)
+        border: this.hslToHex(accentHue, 60, 20), // Darker accent-colored borders
       };
     } else {
       return {

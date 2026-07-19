@@ -1,0 +1,38 @@
+# Launch hints for Launch Arsenal.
+# Edit aggressively. These fields should pin the app's real audience, problem, and promise.
+name: Juicy Themes
+slug: juicy-themes
+app_type: web-app
+audience: people who already feel the problem
+problem: 'the existing way still feels heavier, foggier, or slower than it should'
+promise: >-
+  src/JuicyThemes.tsx (Widget): - Theme picker dropdown - Random theme button -
+  Vintage controls (grain/scan sliders) - Click-outside dropdown closing -
+  localStorage integration
+cta: Reply if you want the link.
+differentiators:
+  - Minimal dropdown widget - Just an emoji button that opens a theme panel
+  - Two perfect presets - VINTAGE CREAM (light) and TERMINAL DUSK (dark)
+  - 'Smart scanline inversion - Light scanlines on dark themes, dark on light'
+  - >-
+    Key Discovery : Light themes were flat because they were monochromatic (all
+    colors from same hue). Dark themes felt alive because they used
+    split-complementary color architecture.
+proof_points:
+  - Minimal dropdown widget - Just an emoji button that opens a theme panel
+  - Two perfect presets - VINTAGE CREAM (light) and TERMINAL DUSK (dark)
+  - Smart random themes - Generates harmonically balanced color schemes
+  - Vintage controls - Film grain and scan line sliders
+objections:
+  - 'Still wants a human pass on audience, proof, and the sharpest angle.'
+keywords:
+  seed:
+    - Juicy Themes
+    - juicy themes
+    - web app
+  audience: people who already feel the problem
+  intent:
+    - launch faster
+    - clearer first draft
+manual_notes:
+  - Edit this aggressively. Keep only the lines that feel native to the app.

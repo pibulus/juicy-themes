@@ -13,7 +13,9 @@
   "tasks": {
     "check": "deno fmt --check && deno lint && deno check mod.ts",
     "test": "deno test -A",
-    "demo": "cd demo && deno task start"
+    "demo": "PORT=8005 deno run -A demo-server.ts",
+    "start": "PORT=8005 deno run -A demo-server.ts",
+    "dev": "PORT=8005 deno run -A demo-server.ts"
   },
   "fmt": {
     "include": ["src/", "theme-system/", "mod.ts", "example.tsx"],
@@ -27,7 +29,8 @@
   },
   "imports": {
     "preact": "https://esm.sh/preact@10.22.0",
-    "preact/": "https://esm.sh/preact@10.22.0/"
+    "preact/": "https://esm.sh/preact@10.22.0/",
+    "poline": "npm:poline@0.13.1"
   },
   "compilerOptions": {
     "jsx": "react-jsx",
