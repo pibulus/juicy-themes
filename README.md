@@ -1,11 +1,11 @@
 # 🎨 Juicy Themes
 
-Drop-in theme widget for Deno/Fresh apps. Two tasteful presets, vintage controls, smart random generation.
+Drop-in theme widget for Deno/Fresh apps. Three tasteful presets, vintage controls, smart random generation.
 
 ## What You Get
 
 - **Minimal dropdown widget** - Just an emoji button that opens a theme panel
-- **Two perfect presets** - VINTAGE CREAM (light) and TERMINAL DUSK (dark)
+- **Three perfect presets** - VINTAGE CREAM (light), TERMINAL DUSK (dark), and SRCERY (occult terminal)
 - **Smart random themes** - Generates harmonically balanced color schemes
 - **Vintage controls** - Film grain and scan line sliders
 - **Zero dependencies** - Just Preact and CSS variables

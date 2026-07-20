@@ -1,5 +1,5 @@
 // 🎨 Default Juicy Themes
-// Two carefully tuned themes + smart random generation
+// Three carefully tuned themes + smart random generation
 
 import type { Theme, ThemeSystemConfig } from "../theme-system/mod.ts";
 import { RandomThemeGenerator } from "../theme-system/mod.ts";
@@ -36,6 +36,34 @@ export const terminalDusk: Theme = {
     "--shadow-glow": "0 0 20px rgba(0, 255, 136, 0.3)",
     "--terminal-amber": "#FFB000",
     "--terminal-blue": "#00B4D8",
+  },
+};
+
+// Dark theme - Srcery (ported from srcery-colors/srcery-terminal)
+// Faithful terminal-scheme port: true blacks are source-accurate, not fleet chrome
+export const srcery: Theme = {
+  name: "SRCERY",
+  vibe: "occult terminal",
+  base: "#1C1B19", // srcery gray1 - the obsidian slab
+  secondary: "#262522", // srcery gray2 - raised stone
+  accent: "#EF2F27", // srcery red - the fire
+  text: "#FCE8C3", // srcery bright_white - candlelit parchment
+  textSecondary: "#917E6B", // srcery bright_black - warm ash
+  border: "#FF5F00", // srcery orange - ember edges
+  cssVars: {
+    "--color-base-solid": "#1C1B19",
+    "--shadow-glow": "0 0 20px rgba(239, 47, 39, 0.25)", // smoldering red aura
+    "--srcery-hard-black": "#121110", // black (index 0)
+    "--srcery-red": "#EF2F27",
+    "--srcery-green": "#519F50",
+    "--srcery-yellow": "#FBB829",
+    "--srcery-blue": "#2C78BF",
+    "--srcery-magenta": "#E02C6D",
+    "--srcery-cyan": "#0AAEB3",
+    "--srcery-orange": "#FF5F00",
+    "--srcery-bright-orange": "#FF8700",
+    "--srcery-bright-magenta": "#FF5C8F",
+    "--srcery-bright-cyan": "#2BE4D0",
   },
 };
 
@@ -78,7 +106,7 @@ export function generateJuicyRandomTheme(preferLight: boolean = true): Theme {
 
 // Default configuration
 export const juicyConfig: ThemeSystemConfig = {
-  themes: [vintageCream, terminalDusk],
+  themes: [vintageCream, terminalDusk, srcery],
   defaultTheme: "VINTAGE CREAM",
   storageKey: "juicy-theme",
   randomEnabled: true,
@@ -86,4 +114,4 @@ export const juicyConfig: ThemeSystemConfig = {
 };
 
 // Export themes array for easy access
-export const themes = [vintageCream, terminalDusk];
+export const themes = [vintageCream, terminalDusk, srcery];

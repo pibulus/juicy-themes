@@ -141,7 +141,7 @@ export default function JuicyThemes({
 
       // Check the hex value - if it starts with 0, 1, 2, 3, 4, 5 it's dark
       const firstChar = baseColor[1]?.toUpperCase();
-      isLight = !['0', '1', '2', '3', '4', '5'].includes(firstChar);
+      isLight = !["0", "1", "2", "3", "4", "5"].includes(firstChar);
     }
 
     const randomTheme = generateJuicyRandomTheme(isLight);

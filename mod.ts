@@ -2,7 +2,7 @@
  * 🎨 Juicy Themes - Drop-in theme widget for Deno/Fresh apps
  *
  * A beautiful, minimal theme switcher with vintage controls.
- * Just two tasteful presets + smart random generation.
+ * Three tasteful presets + smart random generation.
  *
  * @example Basic usage:
  * ```tsx
