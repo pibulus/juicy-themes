@@ -2,6 +2,8 @@
 
 Drop-in theme widget for Deno/Fresh apps. Three tasteful presets, vintage controls, smart random generation.
 
+![Juicy Themes interactive demo showing preset controls and color swatches](screenshots/hero.png)
+
 ## What You Get
 
 - **Minimal dropdown widget** - Just an emoji button that opens a theme panel
